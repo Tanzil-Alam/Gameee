@@ -11,7 +11,7 @@
 <body style="font-family: Arial, sans-serif;">
 
     <!-- Top Header -->
-    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+    <div style="Position: relative; text-align: center; color: rgba(167, 174, 247, 0.87);">
         <h1 onclick="goToStartScreen()" style="cursor: pointer;">PyMaster</h1>
     </div>
 
@@ -19,10 +19,10 @@
 
     <!-- Start Screen -->
     <div id="startScreen" style="Position: relative; text-align: center;">
-        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <div style="Position: relative; text-align: center; color: rgb(47, 139, 219);">
             <h2>Python Quiz Game By Siyam</h2>
         </div>
-        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <div style="Position: relative; text-align: center; color: rgb(55, 144, 222);">
             <P>Test Your Python Skills. 8 Questions. 20 Seconds Each.</P>
         </div>
         <br><br>
@@ -37,7 +37,7 @@
     <!-- Quiz Screen -->
     <div id="quizScreen" style="display: none; Position: relative; text-align: center;">
 
-        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <div style="Position: relative; text-align: center; color: rgb(58, 149, 228);">
             <P>
                 Question: <b id="questionCounter">1 / 8</b> |
                 Time: <b id="timerDisplay">20s</b> |
@@ -47,12 +47,12 @@
 
         <br><br>
 
-        <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <div style="Position: relative; text-align: center; color: rgba(172, 176, 234, 0.87);">
             <h2 id="questionText">Wait a second...</h2>
         </div>
 
         <div id="codeContainer"
-            style="display: none; Position: relative; text-align: center; color: rgb(62, 141, 210);">
+            style="display: none; Position: relative; text-align: center; color: rgb(62, 101, 210);">
             <pre id="codeSnippet" style="font-size: 16px;"></pre>
         </div>
 
@@ -65,11 +65,11 @@
 
         <div style="Position: relative; text-align: center;">
             <button onclick="goToStartScreen()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 15px; cursor: pointer;">
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgba(62, 141, 210, 0.916); padding: 6px 15px; cursor: pointer;">
                 Leave
             </button>
             <button id="nextBtn" onclick="nextQuestion()" disabled
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 15px; cursor: pointer; margin-left: 10px;">
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(53, 139, 215); padding: 6px 15px; cursor: pointer; margin-left: 10px;">
                 Let's Go
             </button>
         </div>
@@ -78,10 +78,10 @@
 
     <!-- Results Screen -->
     <div id="resultsScreen" style="display: none; Position: relative; text-align: center;">
-        <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <div style="Position: relative; text-align: center; color: rgba(174, 172, 234, 0.87);">
             <h2>Quiz Completed!</h2>
         </div>
-        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+        <div style="Position: relative; text-align: center; color: rgb(37, 139, 229);">
             <h3 id="rankTitle">Python Master</h3>
             <P>Your Score: <b id="finalScore">0/8</b> (<span id="finalPercentage">0%</span> Correct)</P>
         </div>
@@ -90,11 +90,11 @@
 
         <div style="Position: relative; text-align: center;">
             <button onclick="startQuiz()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 8px 18px; cursor: pointer;">
+                style="color: rgb(237, 18, 18); background: none; border: 1px solid rgb(62, 141, 210); padding: 8px 18px; cursor: pointer;">
                 Try Again
             </button>
             <button onclick="goToStartScreen()"
-                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 8px 18px; cursor: pointer; margin-left: 10px;">
+                style="color: rgb(114, 226, 44); background: none; border: 1px solid rgb(62, 141, 210); padding: 8px 18px; cursor: pointer; margin-left: 10px;">
                 Main Menu
             </button>
         </div>
