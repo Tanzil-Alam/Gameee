@@ -27,6 +27,9 @@ For making the timer reset properly and keeping the layout in my own simple styl
 6, kept everything in one simple html file without external css frameworks. it helps to see everything in one place and easily
 
 # Demo
-for watching the demo, go to - 
+for watching the demo, go to - https://tanzil-alam.github.io/Gameee/
 
 # Some Images
+
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/c2840908-e064-4281-91f0-ee9c0911fb89" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/3f9af4ae-f0af-4e73-816d-a386aea3af86" />
