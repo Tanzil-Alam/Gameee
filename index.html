@@ -1,17 +1,225 @@
-\\
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gameee</title>
+    <title>PyMaster</title> <!--The Title of my Learning game-->
+
 </head>
 
-<body>
-    <div>
-        <H1>This is a Quiz Game</H1>
+<body style="font-family: Arial, sans-serif;">
+
+    <!-- Top Header -->
+    <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+        <h1 onclick="goToStartScreen()" style="cursor: pointer;">PyMaster</h1>
     </div>
+
+    <br><br>
+
+    <!-- Start Screen -->
+    <div id="startScreen" style="Position: relative; text-align: center;">
+        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+            <h2>Python Quiz Game By Siyam</h2>
+        </div>
+        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+            <P>Test Your Python Skills. 8 Questions. 20 Seconds Each.</P>
+        </div>
+        <br><br>
+        <div style="Position: relative; text-align: center;">
+            <button onclick="startQuiz()"
+                style="color: rgb(62, 141, 210); background: none; border: 2px solid rgb(62, 141, 210); padding: 10px 25px; font-size: 18px; cursor: pointer;">
+                Try to play
+            </button>
+        </div>
+    </div>
+
+    <!-- Quiz Screen -->
+    <div id="quizScreen" style="display: none; Position: relative; text-align: center;">
+
+        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+            <P>
+                Question: <b id="questionCounter">1 / 8</b> |
+                Time: <b id="timerDisplay">20s</b> |
+                Score: <b id="scoreDisplay">0</b>
+            </P>
+        </div>
+
+        <br><br>
+
+        <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+            <h2 id="questionText">Wait a second...</h2>
+        </div>
+
+        <div id="codeContainer"
+            style="display: none; Position: relative; text-align: center; color: rgb(62, 141, 210);">
+            <pre id="codeSnippet" style="font-size: 16px;"></pre>
+        </div>
+
+        <br>
+
+        <div id="optionsContainer" style="Position: relative; text-align: center;">
+        </div>
+
+        <br><br>
+
+        <div style="Position: relative; text-align: center;">
+            <button onclick="goToStartScreen()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 15px; cursor: pointer;">
+                Leave
+            </button>
+            <button id="nextBtn" onclick="nextQuestion()" disabled
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 6px 15px; cursor: pointer; margin-left: 10px;">
+                Let's Go
+            </button>
+        </div>
+
+    </div>
+
+    <!-- Results Screen -->
+    <div id="resultsScreen" style="display: none; Position: relative; text-align: center;">
+        <div style="Position: relative; text-align: center; color: rgba(172, 205, 234, 0.87);">
+            <h2>Quiz Completed!</h2>
+        </div>
+        <div style="Position: relative; text-align: center; color: rgb(62, 141, 210);">
+            <h3 id="rankTitle">Python Master</h3>
+            <P>Your Score: <b id="finalScore">0/8</b> (<span id="finalPercentage">0%</span> Correct)</P>
+        </div>
+
+        <br><br>
+
+        <div style="Position: relative; text-align: center;">
+            <button onclick="startQuiz()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 8px 18px; cursor: pointer;">
+                Try Again
+            </button>
+            <button onclick="goToStartScreen()"
+                style="color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 8px 18px; cursor: pointer; margin-left: 10px;">
+                Main Menu
+            </button>
+        </div>
+    </div>
+
 </body>
 
-</html>
+<script>
+    var questions = [
+        {
+            q: "What is the output of this Python code?",
+            code: "print(2 ** 3)",
+            options: ["6", "8", "9", "5"],
+            answer: 1
+        },
+
+    ];
+
+    var currentIndex = 0;
+    var score = 0;
+    var timer;
+    var timeLeft = 20;
+    var answered = false;
+
+    function startQuiz() {
+        currentIndex = 0;
+        score = 0;
+        document.getElementById("startScreen").style.display = "none";
+        document.getElementById("resultsScreen").style.display = "none";
+        document.getElementById("quizScreen").style.display = "block";
+        loadQuestion();
+    }
+
+    function goToStartScreen() {
+        clearInterval(timer);
+        document.getElementById("quizScreen").style.display = "none";
+        document.getElementById("resultsScreen").style.display = "none";
+        document.getElementById("startScreen").style.display = "block";
+    }
+
+    function loadQuestion() {
+        clearInterval(timer);
+        answered = false;
+        timeLeft = 20;
+        document.getElementById("timerDisplay").innerText = timeLeft + "s";
+        document.getElementById("nextBtn").disabled = true;
+
+        var currentQ = questions[currentIndex];
+        document.getElementById("questionCounter").innerText = (currentIndex + 1) + " / " + questions.length;
+        document.getElementById("scoreDisplay").innerText = score;
+        document.getElementById("questionText").innerText = currentQ.q;
+
+        if (currentQ.code !== "") {
+            document.getElementById("codeContainer").style.display = "block";
+            document.getElementById("codeSnippet").innerText = currentQ.code;
+        } else {
+            document.getElementById("codeContainer").style.display = "none";
+        }
+
+        var optionsDiv = document.getElementById("optionsContainer");
+        optionsDiv.innerHTML = "";
+
+        for (var i = 0; i < currentQ.options.length; i++) {
+            var btn = document.createElement("button");
+            btn.innerText = currentQ.options[i];
+            btn.style.cssText = "color: rgb(62, 141, 210); background: none; border: 1px solid rgb(62, 141, 210); padding: 8px 20px; margin: 5px; cursor: pointer;";
+            btn.setAttribute("onclick", "checkAnswer(" + i + ", this)");
+            optionsDiv.appendChild(btn);
+        }
+
+        timer = setInterval(function () {
+            timeLeft--;
+            document.getElementById("timerDisplay").innerText = timeLeft + "s";
+            if (timeLeft <= 0) {
+                clearInterval(timer);
+                answered = true;
+                document.getElementById("nextBtn").disabled = false;
+            }
+        }, 1000);
+    }
+
+    function checkAnswer(selectedIndex, btnElement) {
+        if (answered) return;
+        answered = true;
+        clearInterval(timer);
+
+        var correctIndex = questions[currentIndex].answer;
+        if (selectedIndex === correctIndex) {
+            score++;
+            document.getElementById("scoreDisplay").innerText = score;
+            btnElement.style.fontWeight = "bold";
+            btnElement.innerText = btnElement.innerText + " (Correct)";
+        } else {
+            btnElement.innerText = btnElement.innerText + " (Wrong)";
+        }
+
+        document.getElementById("nextBtn").disabled = false;
+    }
+
+    function nextQuestion() {
+        currentIndex++;
+        if (currentIndex < questions.length) {
+            loadQuestion();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        clearInterval(timer);
+        document.getElementById("quizScreen").style.display = "none";
+        document.getElementById("resultsScreen").style.display = "block";
+
+        var percent = Math.round((score / questions.length) * 100);
+        document.getElementById("finalScore").innerText = score + "/" + questions.length;
+        document.getElementById("finalPercentage").innerText = percent + "%";
+
+        if (score >= 7) {
+            document.getElementById("rankTitle").innerText = "Python Master";
+        } else if (score >= 4) {
+            document.getElementById("rankTitle").innerText = "Python Learner";
+        } else {
+            document.getElementById("rankTitle").innerText = "Keep Practicing";
+        }
+    }
+</script>
+
+</html> <!--Code is Ended, Byee.-->
